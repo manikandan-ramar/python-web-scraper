@@ -1,6 +1,6 @@
 # Python Web Scraper
 
-A simple web page scraper project built with Python and Playwright.
+A FastAPI service that uses Playwright to scrape web pages.
 
 ## Setup
 
@@ -22,11 +22,24 @@ A simple web page scraper project built with Python and Playwright.
    playwright install chromium
    ```
 
-4. Run the scraper:
+4. Start the development server:
 
    ```sh
-   make run
+   make dev
    ```
+
+The API is available at `http://localhost:3000`. Scrape a page by passing its
+URL as the `page` query parameter:
+
+```sh
+curl "http://localhost:3000/?page=https://example.com"
+```
+
+To start the server without auto-reload, use:
+
+```sh
+make start
+```
 
 ## Other Commands
 

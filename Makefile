@@ -13,8 +13,11 @@ install: venv
 freeze:
 	$(PIP) freeze > requirements.txt
 
-run:
-	$(PYTHON) src/main.py
+dev:
+	uvicorn src.main:app --reload --host 0.0.0.0 --port 3000
+
+start:
+	uvicorn src.main:app --host 0.0.0.0 --port 3000
 
 clean:
 	rm -rf $(VENV)

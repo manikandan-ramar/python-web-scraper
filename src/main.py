@@ -1,14 +1,13 @@
-from playwright.sync_api import sync_playwright
+import logging
 
-def main():
-    print("Starting the Python Web Scraper")
+from fastapi import FastAPI
+from .scraper import scrape_a_web_page
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        page = browser.new_page()
-        page.goto("https://google.com")
-        print(f"Page Title: {page.title()}")
-        browser.close()
+logging.basicConfig(level=logging.DEBUG)
 
-if __name__=="__main__":
-    main()
+app = FastAPI()
+
+@app.get("/")
+async def test_service(page: str):
+    result = await scrape_a_web_page(page)
+    return { "message": "Test passed!", "title": result }
